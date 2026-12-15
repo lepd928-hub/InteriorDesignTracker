@@ -1,0 +1,221 @@
+/* Login + Register styles (from login.php / register.php), scoped to .auth-page
+   so they don't leak into the other pages */
+
+.auth-page {
+  --bg-primary: #f4f6f9;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --text-dark: #1e293b;
+  --accent-blue: #334155;
+  --accent-blue-hover: #516074;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --error-bg: #fef2f2;
+  --error-text: #ef4444;
+  --error-border: #f87171;
+
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.auth-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 3rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  max-height: 95vh;
+  overflow-y: auto;
+}
+
+.auth-card h2 {
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.auth-page .error-box {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.375rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.auth-page .success-box {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+.auth-page .error-box p {
+  margin: 0;
+  padding: 0.15rem 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.auth-form input {
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.375rem;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-submit {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 0.5rem;
+  font-family: inherit;
+}
+
+.auth-submit:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: block;
+}
+
+.auth-link:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.forgot-password-link {
+  text-align: center;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+}
+
+.forgot-password-link:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.auth-page .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 41, 59, 0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-page .modal-box {
+  background-color: var(--card-bg);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.auth-page .modal-box h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.auth-page .modal-box p {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.auth-page .modal-box a {
+  color: var(--accent-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-page .modal-box a:hover {
+  text-decoration: underline;
+}
+
+.auth-page .modal-box button {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.auth-page .modal-box button:hover {
+  background-color: var(--accent-blue-hover);
+}

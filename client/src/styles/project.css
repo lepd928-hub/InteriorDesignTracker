@@ -1,0 +1,39 @@
+/* Project page extras (the parts of Dashboard/style.css that Project.php used) */
+
+.project-page .project-header {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+}
+
+.project-page .milestone-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-page .border-dashed {
+  border: 2px dashed #cbd5e1 !important;
+}
+
+.project-page .task-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-page .task-name {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.project-page .task-sub {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+.project-page .badge {
+  font-weight: 600;
+}
+
+.project-page .form-select-sm {
+  min-width: 140px;
+}

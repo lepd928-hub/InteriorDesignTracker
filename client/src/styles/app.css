@@ -1,0 +1,107 @@
+/* Layout shared by the logged-in pages (from the <style> blocks in Dashboard.php,
+   Project.php and financial_transactions.php) */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: #f4f6f9;
+}
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f4f6f9;
+}
+
+.app-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #1e293b;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+}
+
+.app-main {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.sidebar-link {
+  color: white !important;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #6c757d;
+}
+
+/* Popups */
+.app-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 1050;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.app-modal-box {
+  background: #ffffff;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Dashboard */
+.trigger-proposal-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+}
+
+.project-row {
+  cursor: pointer;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* Small screens: put the sidebar on top */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .app-main {
+    overflow: visible;
+    padding: 1rem;
+  }
+}
